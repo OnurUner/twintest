@@ -1,0 +1,17 @@
+# Qwen-Image-2.1-Turbo (8 steps), editing COCO photos by instruction: keyed publication.
+# A secret key chooses the published sample of every prompt among the stored samples of data/edit_qwen:
+#
+#   python -m twintest.keys new keys/edit_qwen.key
+#   python -m twintest.keys assign --source data/edit_qwen --out data/edit_qwen_keyed --key-file keys/edit_qwen.key --candidates-only
+#
+# In the paper this key permutes the six candidates; twins 6 and 7 keep their places.
+# No sample is generated or copied: the keyed manifest points at the files of data/edit_qwen.
+
+name: edit_qwen_keyed
+task: edit
+generator: {name: qwen, model: Qwen/Qwen-Image-2.1-Turbo, revision: d65dbc9a7e8f6b5479e33dee6030eaab2a906509, text_and_vae_model: Qwen/Qwen-Image-2.1, text_and_vae_revision: 790c92633540aa0cb11d9abf19eb46d861714758, steps: 8, guidance: 1.0, resolution: 512, generate_resolution: 1024}
+seeds: {}
+twins:                       # twin number -> role
+  test: [1, 2, 3, 4, 5]       # with the published sample: the six candidates of the test
+  innocent: [6]               # trains innocent and check models
+  reference: [7]              # trains reference models

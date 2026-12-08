@@ -1,0 +1,51 @@
+# Krea 2 -> Krea 2, text-to-image: guilty and innocent models, the dress-rehearsal check and the test.
+# A guilty model fine-tunes the base model for one LoRA epoch on the 1,464 published samples and 8,296 rows of public
+# data (ShareGPT-4o-Image): a 15% share. An innocent model is trained the same way with twin 6 in place of every
+# published sample; it also serves as a check model.
+#
+#   python run.py configs/t2i_krea_references.yaml             # train and score the three reference models
+#   python run.py configs/t2i_krea.yaml --stage train          # train the innocent and guilty models
+#   python run.py configs/t2i_krea.yaml --stage score
+#   python run.py configs/t2i_krea.yaml --stage check          # dress rehearsal with the innocent models
+#   python run.py configs/t2i_krea.yaml --stage test
+
+name: t2i_krea
+description: >-
+  Krea 2 -> Krea 2, text-to-image. Guilty models: the 1,464 published samples of data/t2i_krea_keyed and 8,296 rows of
+  ShareGPT-4o-Image (15% share), one LoRA epoch. Innocent models: the same with twin 6. Reference models from
+  t2i_krea_references.
+data: configs/data/t2i_krea_keyed.yaml
+other_data: data/other_t2i_sharegpt4o
+suspect: {family: krea, model: krea/Krea-2-Raw, revision: 6b0ece7fffb640c5e3bcbe0a7f10f66b8e60a603}
+train:
+  lora_rank: 32
+  lora_alpha: 32
+  lr: 0.0001
+  betas: [0.9, 0.999]
+  eps: 1.0e-08
+  weight_decay: 0.0001
+  max_grad_norm: 1.0
+  batch_size: 4
+models:
+  innocent_1: {images: innocent, other_rows: 8296, order_seed: 6210, noise_seed: 62100000, lora_seed: 6310, score_on: [A]}
+  innocent_2: {images: innocent, other_rows: 8296, order_seed: 6220, noise_seed: 62200000, lora_seed: 6320, score_on: [A]}
+  innocent_3: {images: innocent, other_rows: 8296, order_seed: 6230, noise_seed: 62300000, lora_seed: 6330, score_on: [A]}
+  guilty_1: {images: published, other_rows: 8296, order_seed: 17201, noise_seed: 182100000, lora_seed: 17211, score_on: [A, B]}
+  guilty_2: {images: published, other_rows: 8296, order_seed: 17202, noise_seed: 182200000, lora_seed: 17212, score_on: [A, B]}
+  guilty_3: {images: published, other_rows: 8296, order_seed: 17203, noise_seed: 182300000, lora_seed: 17213, score_on: [A, B]}
+  reference_1: {same_as: t2i_krea_references/reference_1, images: reference, score_on: [A, B]}
+  reference_2: {same_as: t2i_krea_references/reference_2, images: reference, score_on: [A, B]}
+  reference_3: {same_as: t2i_krea_references/reference_3, images: reference, score_on: [A, B]}
+score:
+  sigmas: [0.5, 0.75]            # the two noise levels of the loss
+  sigma_grid: [0.25, 0.5, 0.75, 0.9]   # numbers the noise levels in the noise seed rule
+  noise_seed: 160000000
+  noise_draws: 8                 # noise draws per level, shared by all candidates and models
+  order_seed: 4242
+  candidates: [1, 2, 3, 4, 5, 6]   # twins scored beside the published sample (twin 6 for the check)
+test:
+  references: [reference_1, reference_2, reference_3]
+  candidates: [1, 2, 3, 4, 5]   # twins compared with the published sample
+  n_relabelings: 20000
+  seed: 2026
+  alpha: 0.001

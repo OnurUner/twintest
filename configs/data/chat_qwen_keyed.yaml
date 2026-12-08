@@ -1,0 +1,16 @@
+# Qwen3-8B answers OASST1 chat prompts: keyed publication.
+# A secret key assigns the eight roles of every prompt among the stored responses of data/chat_qwen:
+#
+#   python -m twintest.keys new keys/chat_qwen.key
+#   python -m twintest.keys assign --source data/chat_qwen --out data/chat_qwen_keyed --key-file keys/chat_qwen.key
+#
+# No response is generated: the keyed dataset holds the same texts under the roles the key gives.
+
+name: chat_qwen_keyed
+task: chat
+generator: {name: llm, model: Qwen/Qwen3-8B, revision: b968826d9c46dd6066d109eabc6255188de91218, template: {enable_thinking: false}, temperature: 0.7, top_p: 0.8, top_k: 20, min_p: 0.0, max_new_tokens: 1024, batch_prompts: 16}
+seeds: {}
+twins:                       # twin number -> role
+  test: [1, 2, 3, 4, 5]       # with the published sample: the six candidates of the test
+  innocent: [6]               # trains innocent and check models
+  reference: [7]              # trains reference models

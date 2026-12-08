@@ -1,0 +1,30 @@
+# Qwen3-8B answers OASST1 chat prompts.
+# For every prompt the generator samples 12 responses; the first 8 complete ones are kept (the
+# first sample and twins 1-7) and prompts with fewer are dropped. 600 prompts are kept: 300 published prompts
+# (split A) and 300 unpublished prompts (split B), split at random.
+#
+#   python run.py configs/data/chat_qwen.yaml        # stages: recipes -> generate (GPU) -> blindcheck
+
+name: chat_qwen
+task: chat
+recipes: data/prompts_oasst1      # the prompt source (scripts/prepare_text_prompts.py)
+
+generator:
+  name: llm
+  model: Qwen/Qwen3-8B
+  revision: b968826d9c46dd6066d109eabc6255188de91218
+  template: {enable_thinking: false}
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0
+  max_new_tokens: 1024
+  batch_prompts: 16
+
+seeds: {sample: 14100000, split: 14190}
+text: {n_prompts: 1200, n_recipes: 600, draws: 12, samples: 8, chunk_prompts: 160}
+
+twins:                       # twin number -> role
+  test: [1, 2, 3, 4, 5]       # with the published sample: the six candidates of the test
+  innocent: [6]               # trains innocent and check models
+  reference: [7]              # trains reference models

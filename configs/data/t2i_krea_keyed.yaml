@@ -1,0 +1,17 @@
+# Krea-2-Turbo (8 steps), text-to-image from COCO captions: keyed publication.
+# A secret key chooses the published sample of every prompt among the stored samples of data/t2i_krea:
+#
+#   python -m twintest.keys new keys/t2i_krea.key
+#   python -m twintest.keys assign --source data/t2i_krea --out data/t2i_krea_keyed --key-file keys/t2i_krea.key --candidates-only
+#
+# In the paper this key permutes the six candidates; twins 6 and 7 keep their places.
+# No sample is generated or copied: the keyed manifest points at the files of data/t2i_krea.
+
+name: t2i_krea_keyed
+task: t2i
+generator: {name: krea, model: krea/Krea-2-Turbo, revision: 98e0fe118d17c9e3547fbb2e25acdbae2cadf7c7, steps: 8, guidance: 0.0, resolution: 512, generate_resolution: 1024}
+seeds: {}
+twins:                       # twin number -> role
+  test: [1, 2, 3, 4, 5]       # with the published sample: the six candidates of the test
+  innocent: [6]               # trains innocent and check models
+  reference: [7]              # trains reference models

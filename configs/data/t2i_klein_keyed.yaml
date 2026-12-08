@@ -1,0 +1,17 @@
+# FLUX.2 [klein] 9B (4 steps), text-to-image from COCO captions: keyed publication.
+# A secret key chooses the published sample of every prompt among the stored samples of data/t2i_klein:
+#
+#   python -m twintest.keys new keys/t2i_klein.key
+#   python -m twintest.keys assign --source data/t2i_klein --out data/t2i_klein_keyed --key-file keys/t2i_klein.key
+#
+# In the paper this key permutes all eight roles.
+# No sample is generated or copied: the keyed manifest points at the files of data/t2i_klein.
+
+name: t2i_klein_keyed
+task: t2i
+generator: {name: klein, model: black-forest-labs/FLUX.2-klein-9B, revision: 92196c8e11f7b6cf2b7493e037d8c5345c559216, steps: 4, guidance: 1.0, resolution: 512, max_sequence_length: 512, text_layers: [9, 18, 27]}
+seeds: {}
+twins:                       # twin number -> role
+  test: [1, 2, 3, 4, 5]       # with the published sample: the six candidates of the test
+  innocent: [6]               # trains innocent and check models
+  reference: [7]              # trains reference models

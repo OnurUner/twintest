@@ -1,0 +1,47 @@
+# Qwen3-8B -> OLMo-2-1B, math: guilty and innocent models, and the test.
+# A guilty model fine-tunes the base model for one LoRA epoch on the 300 published responses and 1,700 rows of public
+# data (Tulu 3): a 15% share. An innocent model is trained the same way with twin 6 in place of every
+# published response. guilty_i and innocent_i share their seeds.
+#
+#   python run.py configs/math_qwen_to_olmo_references.yaml             # train and score the three reference models
+#   python run.py configs/math_qwen_to_olmo.yaml --stage train          # train the innocent and guilty models
+#   python run.py configs/math_qwen_to_olmo.yaml --stage score
+#   python run.py configs/math_qwen_to_olmo.yaml --stage test
+
+name: math_qwen_to_olmo
+description: >-
+  Qwen3-8B -> OLMo-2-1B, math. Guilty models: the 300 published responses of data/math_qwen_keyed and 1,700 rows of Tulu 3
+  (15% share), one LoRA epoch. Innocent models: the same with twin 6. Reference models from math_qwen_to_olmo_references.
+data: configs/data/math_qwen_keyed.yaml
+other_data: data/other_text_tulu3
+suspect: {family: olmo2, model: allenai/OLMo-2-0425-1B-Instruct, revision: 48d788eca847d4d7548f375ad03d3c9312f6139e, max_length: 2048}
+train:
+  lora_rank: 32
+  lora_alpha: 32
+  lr: 0.0001
+  betas: [0.9, 0.999]
+  eps: 1.0e-08
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  batch_size: 8
+  micro_batch: 4
+models:
+  innocent_1: {images: innocent, other_rows: 1700, order_seed: 16621, lora_seed: 16631, score_on: [A, B]}
+  innocent_2: {images: innocent, other_rows: 1700, order_seed: 16622, lora_seed: 16632, score_on: [A, B]}
+  innocent_3: {images: innocent, other_rows: 1700, order_seed: 16623, lora_seed: 16633, score_on: [A, B]}
+  guilty_1: {images: published, other_rows: 1700, order_seed: 16621, lora_seed: 16631, score_on: [A, B]}
+  guilty_2: {images: published, other_rows: 1700, order_seed: 16622, lora_seed: 16632, score_on: [A, B]}
+  guilty_3: {images: published, other_rows: 1700, order_seed: 16623, lora_seed: 16633, score_on: [A, B]}
+  reference_1: {same_as: math_qwen_to_olmo_references/reference_1, images: reference, score_on: [A, B]}
+  reference_2: {same_as: math_qwen_to_olmo_references/reference_2, images: reference, score_on: [A, B]}
+  reference_3: {same_as: math_qwen_to_olmo_references/reference_3, images: reference, score_on: [A, B]}
+score:
+  candidates: [1, 2, 3, 4, 5, 6, 7]   # twins scored beside the published response
+  max_tokens: 65536             # token budget of a scoring batch
+  max_logits: 16384
+test:
+  references: [reference_1, reference_2, reference_3]
+  candidates: [1, 2, 3, 4, 5]   # twins compared with the published sample
+  n_relabelings: 20000
+  seed: 2026
+  alpha: 0.001

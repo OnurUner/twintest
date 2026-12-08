@@ -1,0 +1,405 @@
+{
+ "studies": [
+  {
+   "row": 1,
+   "study": "Pilot models of the image settings",
+   "text_fixes": "per-prompt signals of the pilot models; first step of the prompt-count planning",
+   "text_frozen": "2026-11-11T17:48+0300",
+   "text_sha256": "9e196d94023c69e1daf102ba2e42d06976e2c446e99d35d44c705191db945af6",
+   "list_sha256": "9098dd77c49e7dc940979f46903f1cc48ccf7d2494e0abd4372a29eeaab38ce4",
+   "proof": "proofs/01_pilot_models.ots",
+   "block": 975458,
+   "block_time": "2026-11-11T20:41+0300"
+  },
+  {
+   "row": 2,
+   "study": "Table I, images, datasets without a key",
+   "text_fixes": "data, models, prompt-count planning, dress-rehearsal check and decision rules",
+   "text_frozen": "2026-11-12T07:19+0300",
+   "text_sha256": "bf0a06884efd33da20d9a3b074e6a0ade03d0776b86d7db0bfdb2bfcd0c02a8e",
+   "list_sha256": "bf60570a4ae4a5d3ae9594c7bab6a3741a63d84d51a0fd4ad2fa87f3448fd7fc",
+   "proof": "proofs/02_images_without_key.ots",
+   "block": 975522,
+   "block_time": "2026-11-12T07:28+0300"
+  },
+  {
+   "row": 3,
+   "study": "Table I, text (math), dataset without a key",
+   "text_fixes": "new math prompts and their models",
+   "text_frozen": "2026-11-12T18:26+0300",
+   "text_sha256": "9659b33da434705a2a7357baac255fb2eeb3f9cb77e5a5a564b1066e57a193da",
+   "list_sha256": "38b23c48df6fa11e8f956d9bd780f47940c434af9f6245e5c2e3e45e549eba78",
+   "proof": "proofs/03_text_math_without_key.ots",
+   "block": 975570,
+   "block_time": "2026-11-12T18:43+0300"
+  },
+  {
+   "row": 4,
+   "study": "Table I, text (chat and math), datasets without a key",
+   "text_fixes": "new prompts and models of five text settings",
+   "text_frozen": "2026-11-21T03:02+0300",
+   "text_sha256": "9be708e8f5d77d28237d7e7b07faf46b7afbb181b0959f30fc2283a057360118",
+   "list_sha256": "93ebc106107e4d4c8fa50ee8bf58d8d53b39668ab729d3170a354bf8a4b97ed5",
+   "proof": "proofs/04_text_without_key.ots",
+   "block": 976806,
+   "block_time": "2026-11-21T03:15+0300"
+  },
+  {
+   "row": 5,
+   "study": "Table I, keyed: text and the first image setting",
+   "text_fixes": "roles of all samples drawn from a secret key; all models trained anew",
+   "text_frozen": "2026-11-21T12:05+0300",
+   "text_sha256": "12520ffd47e6fe2adfa46846801755105ed97e6a26f0952003db23180541f4a7",
+   "list_sha256": "c1d66e901e85475f9ef5b098f320045dc5133563c5d1b7b15e37eb72eef6c2d8",
+   "proof": "proofs/05_keyed_text_and_first_image_setting.ots",
+   "block": 976880,
+   "block_time": "2026-11-21T12:16+0300"
+  },
+  {
+   "row": 6,
+   "study": "Table I, keyed: the other seven image settings",
+   "text_fixes": "published image picked by a secret key; new guilty models",
+   "text_frozen": "2026-11-21T13:01+0300",
+   "text_sha256": "df5960ab4e29adfad31df2f03e7753e1ab75a6ae06d339e6e2321dc23dca3312",
+   "list_sha256": "d1d4c20079410846620b0800c805c76400ecbcb9a1be21422a9e32e0ae2482c3",
+   "proof": "proofs/06_keyed_other_image_settings.ots",
+   "block": 976886,
+   "block_time": "2026-11-21T13:38+0300"
+  },
+  {
+   "row": 7,
+   "study": "Table I, text, second key",
+   "text_fixes": "the six text settings with a new secret key",
+   "text_frozen": "2026-11-21T14:31+0300",
+   "text_sha256": "dd378d853302072502d2ca5590f7a5e01028f2191c392e5b28d89f5e1e5563dd",
+   "list_sha256": "2b0d281d939ef14845bb7ef49cb68aaf682496b7fac8724df1d75118dc7493e4",
+   "proof": "proofs/07_text_second_key.ots",
+   "block": 976899,
+   "block_time": "2026-11-21T14:52+0300"
+  },
+  {
+   "row": 8,
+   "study": "Table I, text, ten further keys",
+   "text_fixes": "the six text settings under ten new secret keys; all models trained anew",
+   "text_frozen": "2026-12-05T03:57+0300",
+   "text_sha256": "3ca8b8131d9726c3d96cb783bb4e2512f08fc86d11d02cd83299a2e3dc44efad",
+   "list_sha256": "a7c6f162501ba3347021b5a324db348508b98770f45e0e68fd9a6d8850ff6cb3",
+   "proof": "proofs/08_text_ten_further_keys.ots",
+   "block": 978825,
+   "block_time": "2026-12-05T05:27+0300"
+  },
+  {
+   "row": 9,
+   "study": "False-alarm rate under redrawn keys, text",
+   "text_fixes": "50,000 redrawn keys per text dataset; calibration rule",
+   "text_frozen": "2026-11-21T20:11+0300",
+   "text_sha256": "b055d3439bcb38ed60454df535278621639c53ca842d26c493ffb4618468ae80",
+   "list_sha256": "fe3a74e9e5643a25dcca8bbb882c0a38f65c6960576140d8828cb97e6305667c",
+   "proof": "proofs/09_redrawn_keys_text.ots",
+   "block": 976936,
+   "block_time": "2026-11-21T21:30+0300"
+  },
+  {
+   "row": 10,
+   "study": "False-alarm rate under redrawn keys, images",
+   "text_fixes": "50,000 redrawn keys per image dataset; calibration rule",
+   "text_frozen": "2026-11-22T03:17+0300",
+   "text_sha256": "acc5791946ec81f7a9299be5094804ced83dc34dfaefc3afda74a656962b803f",
+   "list_sha256": "ad190e20fe80bb336f22f1f2b598567e513fa721f76a2061fffa9adc7bbdf7f2",
+   "proof": "proofs/10_redrawn_keys_images.ots",
+   "block": 976971,
+   "block_time": "2026-11-22T04:14+0300"
+  },
+  {
+   "row": 11,
+   "study": "Scale experiment, data",
+   "text_fixes": "secret seed key, seed rule and data",
+   "text_frozen": "2026-11-19T05:40+0300",
+   "text_sha256": "6517eeff3c80f7f4a7202fff9815acef10de91a3c1472dff8caefdc92e76b5f9",
+   "list_sha256": "015167d803a2962a22c03f7099cb57bc1bbd549145fad9a5886bf6d6fad0a826",
+   "proof": "proofs/11_scale_experiment_data.ots",
+   "block": 976521,
+   "block_time": "2026-11-19T06:22+0300"
+  },
+  {
+   "row": 12,
+   "study": "Scale experiment, models",
+   "text_fixes": "models and decision rules",
+   "text_frozen": "2026-11-19T07:03+0300",
+   "text_sha256": "a99741e260b040cae7f94f9af487d8f6fb8ffc85680996ab5d616396aebe7fb2",
+   "list_sha256": "2241e0394fefdcc40efabb60b3a63b203bbf779448e4bef944ce1ee2ec8ef03a",
+   "proof": "proofs/12_scale_experiment_models.ots",
+   "block": 976529,
+   "block_time": "2026-11-19T07:14+0300"
+  },
+  {
+   "row": 13,
+   "study": "Other training conditions, images",
+   "text_fixes": "suspects trained on preprocessed copies, with a lower learning rate or rank, or on fewer images",
+   "text_frozen": "2026-11-16T01:44+0300",
+   "text_sha256": "0b7e2fda2f7c0b996b8edce4ec7d854583026a4824c1e87765eadcdaec8c7ab3",
+   "list_sha256": "3054e1c94ed241c0373ad0aaa18d47aa7106b8c69aeb9a70374985e3c469159a",
+   "proof": "proofs/13_other_training_conditions.ots",
+   "block": 976032,
+   "block_time": "2026-11-16T02:53+0300"
+  },
+  {
+   "row": 14,
+   "study": "Views",
+   "text_fixes": "tests in three views; the base model as the only reference",
+   "text_frozen": "2026-11-19T04:51+0300",
+   "text_sha256": "7e2814c6e7bae138d09f672280194ec9eca4249099311ec4ab93e998329798cc",
+   "list_sha256": "84d9f2a2ec6eed7bad7039151ece9269abd3166ce88fdf88f838e9e2b19fbdf2",
+   "proof": "proofs/14_views.ots",
+   "block": 976521,
+   "block_time": "2026-11-19T06:22+0300"
+  },
+  {
+   "row": 15,
+   "study": "Twins generated later",
+   "text_fixes": "twins generated again later with the stored software, and new twins from new secret seeds",
+   "text_frozen": "2026-11-20T03:43+0300",
+   "text_sha256": "551eb50e1b2d67e2a6f63fd779db145680ae4c148f8ae72dd0a633f9bdf80aac",
+   "list_sha256": "fc6a6735e4022aed4fbf3f586ec42d5925e6dc55dd5d846d9a0ff85930ba0280",
+   "proof": "proofs/15_twins_generated_later.ots",
+   "block": 976662,
+   "block_time": "2026-11-20T04:10+0300"
+  },
+  {
+   "row": 16,
+   "study": "Twins generated on other hardware",
+   "text_fixes": "twins generated again on another GPU model",
+   "text_frozen": "2026-11-20T16:03+0300",
+   "text_sha256": "6fbaa34c2dc1b14af5ef9633f288915cb3da6aa9aa0a3014a71fba04d810feb5",
+   "list_sha256": "fa53d6e2df640a7c96d42a10e21e7361321df16aec613d1f8eb53a8cbcd24e56",
+   "proof": "proofs/16_twins_on_other_hardware.ots",
+   "block": 976735,
+   "block_time": "2026-11-20T17:17+0300"
+  }
+ ],
+ "keys": [
+  {
+   "file": "keys/roles_text_key01_and_first_image_setting.key",
+   "kind": "roles",
+   "experiment": "Table I: the six text settings (first key) and the first image setting",
+   "assigns": "all eight roles",
+   "datasets": [
+    "text_chat_qwen_s14",
+    "text_chat_olmo_s14",
+    "text_math_qwen_s7",
+    "t2i_klein_s6"
+   ],
+   "commitment_sha256": "8c76c5fce0efadaae38d77770335107d9def1291ac9e132c1daa898b055c1d25",
+   "commitment_of": "characters",
+   "committed_in": "the stamped list",
+   "row": 5
+  },
+  {
+   "file": "keys/roles_other_image_settings.key",
+   "kind": "roles",
+   "experiment": "Table I: the other seven image settings",
+   "assigns": "the six candidates",
+   "datasets": [
+    "t2i_qwen_s6",
+    "t2i_krea_s6_g2",
+    "edit_klein_s6",
+    "edit_qwen_s6"
+   ],
+   "commitment_sha256": "7686b184426194a31ea351f2e449dbe26597f7420d9843e64f28f83d066a1581",
+   "commitment_of": "characters",
+   "committed_in": "the stamped list",
+   "row": 6
+  },
+  {
+   "file": "keys/roles_text_key02.key",
+   "kind": "roles",
+   "experiment": "Table I: the six text settings (second key)",
+   "assigns": "all eight roles",
+   "datasets": [
+    "text_chat_qwen_s14",
+    "text_chat_olmo_s14",
+    "text_math_qwen_s7"
+   ],
+   "commitment_sha256": "2803cabd84404678674b9248409ca64d05dfea3743eb1324620586ed8546708e",
+   "commitment_of": "characters",
+   "committed_in": "the stamped list",
+   "row": 7
+  },
+  {
+   "file": "keys/roles_text_key03.key",
+   "kind": "roles",
+   "experiment": "Table I: the six text settings (key 3)",
+   "assigns": "all eight roles",
+   "datasets": [
+    "text_chat_qwen_s14",
+    "text_chat_olmo_s14",
+    "text_math_qwen_s7"
+   ],
+   "commitment_sha256": "e3e74773e1684968dc4f51751e662dfe1e67a9b9e87fd20b3c34b5d7cde9e910",
+   "commitment_of": "characters",
+   "committed_in": "the registered text",
+   "row": 8
+  },
+  {
+   "file": "keys/roles_text_key04.key",
+   "kind": "roles",
+   "experiment": "Table I: the six text settings (key 4)",
+   "assigns": "all eight roles",
+   "datasets": [
+    "text_chat_qwen_s14",
+    "text_chat_olmo_s14",
+    "text_math_qwen_s7"
+   ],
+   "commitment_sha256": "6c078c8ba190d3df653a152cdf6c04d6e84895998faa4b66ebaebadef58a3305",
+   "commitment_of": "characters",
+   "committed_in": "the registered text",
+   "row": 8
+  },
+  {
+   "file": "keys/roles_text_key05.key",
+   "kind": "roles",
+   "experiment": "Table I: the six text settings (key 5)",
+   "assigns": "all eight roles",
+   "datasets": [
+    "text_chat_qwen_s14",
+    "text_chat_olmo_s14",
+    "text_math_qwen_s7"
+   ],
+   "commitment_sha256": "f1cd4e71f4ad39278f6f4c4d975a0c4837e7dbdc0adce6dd9c10a1eaefd0937d",
+   "commitment_of": "characters",
+   "committed_in": "the registered text",
+   "row": 8
+  },
+  {
+   "file": "keys/roles_text_key06.key",
+   "kind": "roles",
+   "experiment": "Table I: the six text settings (key 6)",
+   "assigns": "all eight roles",
+   "datasets": [
+    "text_chat_qwen_s14",
+    "text_chat_olmo_s14",
+    "text_math_qwen_s7"
+   ],
+   "commitment_sha256": "90ce6ea93d05c83673d9de74b6f7114ff816345a6ac90b6b7464bcf849b5d9cd",
+   "commitment_of": "characters",
+   "committed_in": "the registered text",
+   "row": 8
+  },
+  {
+   "file": "keys/roles_text_key07.key",
+   "kind": "roles",
+   "experiment": "Table I: the six text settings (key 7)",
+   "assigns": "all eight roles",
+   "datasets": [
+    "text_chat_qwen_s14",
+    "text_chat_olmo_s14",
+    "text_math_qwen_s7"
+   ],
+   "commitment_sha256": "60137a64c7298f67fa4347a7eb7c2285efe58246b94f147d266b6a2e08c0bd19",
+   "commitment_of": "characters",
+   "committed_in": "the registered text",
+   "row": 8
+  },
+  {
+   "file": "keys/roles_text_key08.key",
+   "kind": "roles",
+   "experiment": "Table I: the six text settings (key 8)",
+   "assigns": "all eight roles",
+   "datasets": [
+    "text_chat_qwen_s14",
+    "text_chat_olmo_s14",
+    "text_math_qwen_s7"
+   ],
+   "commitment_sha256": "8f67fb17fb103142fb977963e51bad7386f27c42ccb8d71eb8bf5f43622de21e",
+   "commitment_of": "characters",
+   "committed_in": "the registered text",
+   "row": 8
+  },
+  {
+   "file": "keys/roles_text_key09.key",
+   "kind": "roles",
+   "experiment": "Table I: the six text settings (key 9)",
+   "assigns": "all eight roles",
+   "datasets": [
+    "text_chat_qwen_s14",
+    "text_chat_olmo_s14",
+    "text_math_qwen_s7"
+   ],
+   "commitment_sha256": "2b6d28dd454c1dc817691c510b57cbe075553f8499f31414c8eb8762f75cce63",
+   "commitment_of": "characters",
+   "committed_in": "the registered text",
+   "row": 8
+  },
+  {
+   "file": "keys/roles_text_key10.key",
+   "kind": "roles",
+   "experiment": "Table I: the six text settings (key 10)",
+   "assigns": "all eight roles",
+   "datasets": [
+    "text_chat_qwen_s14",
+    "text_chat_olmo_s14",
+    "text_math_qwen_s7"
+   ],
+   "commitment_sha256": "e8b32b0cbc4a2e67b4c5ffa40e109532aa8320d4d88b074bfdba7489b4764fb1",
+   "commitment_of": "characters",
+   "committed_in": "the registered text",
+   "row": 8
+  },
+  {
+   "file": "keys/roles_text_key11.key",
+   "kind": "roles",
+   "experiment": "Table I: the six text settings (key 11)",
+   "assigns": "all eight roles",
+   "datasets": [
+    "text_chat_qwen_s14",
+    "text_chat_olmo_s14",
+    "text_math_qwen_s7"
+   ],
+   "commitment_sha256": "cb781ff2810fc347d94b9a2906217f5e36b62eb368927c490484583500fba3a1",
+   "commitment_of": "characters",
+   "committed_in": "the registered text",
+   "row": 8
+  },
+  {
+   "file": "keys/roles_text_key12.key",
+   "kind": "roles",
+   "experiment": "Table I: the six text settings (key 12)",
+   "assigns": "all eight roles",
+   "datasets": [
+    "text_chat_qwen_s14",
+    "text_chat_olmo_s14",
+    "text_math_qwen_s7"
+   ],
+   "commitment_sha256": "e79ea9e44ee2c58227f9fb61a01837adb31cf4855083b0dd59c3f0d5b4db0420",
+   "commitment_of": "characters",
+   "committed_in": "the registered text",
+   "row": 8
+  },
+  {
+   "file": "keys/seeds_scale_experiment.key",
+   "kind": "seeds",
+   "experiment": "Scale experiment",
+   "assigns": "every seed (slots 0-7)",
+   "datasets": [
+    "t2i_klein_s10"
+   ],
+   "commitment_sha256": "c897551c06bafa237b3ef9d01cbefbc65c0f2f02f119e0bac856d285bbd6b68d",
+   "commitment_of": "characters and newline",
+   "committed_in": "the stamped list",
+   "row": 11
+  },
+  {
+   "file": "keys/seeds_later_twins.key",
+   "kind": "seeds",
+   "experiment": "Twins generated later",
+   "assigns": "the seeds of the new twins (slots 11-15)",
+   "datasets": [
+    "t2i_klein_s6"
+   ],
+   "commitment_sha256": "d7f2f17756484c4d24bb00e03d7601ea4b4e7db54c6a863e699aac0bec289c2d",
+   "commitment_of": "characters and newline",
+   "committed_in": "the stamped list",
+   "row": 15
+  }
+ ]
+}

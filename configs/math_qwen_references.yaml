@@ -1,0 +1,34 @@
+# Qwen3-8B -> Qwen3-1.7B, math: the reference models.
+# Three LoRA fine-tunes of the suspects' base model on twin 7 of the 300 published prompts plus 1,700 rows of public
+# data (SmolTalk), two epochs at half the rank of the suspects. They never see a candidate.
+#
+#   python run.py configs/math_qwen_references.yaml             # train and score the three reference models
+#   python run.py configs/math_qwen.yaml --stage train          # train the innocent and guilty models
+#   python run.py configs/math_qwen.yaml --stage score
+#   python run.py configs/math_qwen.yaml --stage test
+
+name: math_qwen_references
+description: >-
+  Reference models of math_qwen: twin 7 of the 300 published prompts of data/math_qwen_keyed and 1,700 rows of
+  SmolTalk; LoRA rank 16, two epochs, three seeds.
+data: configs/data/math_qwen_keyed.yaml
+other_data: data/other_text_smoltalk
+suspect: {family: qwen3, model: Qwen/Qwen3-1.7B, revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e, template: {enable_thinking: false}, max_length: 2048}
+train:
+  lora_rank: 16
+  lora_alpha: 16
+  lr: 0.0002
+  betas: [0.9, 0.999]
+  eps: 1.0e-08
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  batch_size: 16
+  micro_batch: 4
+models:
+  reference_1: {images: reference, other_rows: 1700, order_seed: 16501, lora_seed: 16511, schedule: per_epoch, epochs: 2, score_on: [A, B]}
+  reference_2: {images: reference, other_rows: 1700, order_seed: 16502, lora_seed: 16512, schedule: per_epoch, epochs: 2, score_on: [A, B]}
+  reference_3: {images: reference, other_rows: 1700, order_seed: 16503, lora_seed: 16513, schedule: per_epoch, epochs: 2, score_on: [A, B]}
+score:
+  candidates: [1, 2, 3, 4, 5, 6, 7]   # twins scored beside the published response
+  max_tokens: 65536             # token budget of a scoring batch
+  max_logits: 16384

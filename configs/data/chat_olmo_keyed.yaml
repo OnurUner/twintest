@@ -1,0 +1,16 @@
+# Olmo-3-7B-Instruct answers OASST1 chat prompts: keyed publication.
+# A secret key assigns the eight roles of every prompt among the stored responses of data/chat_olmo:
+#
+#   python -m twintest.keys new keys/chat_olmo.key
+#   python -m twintest.keys assign --source data/chat_olmo --out data/chat_olmo_keyed --key-file keys/chat_olmo.key
+#
+# No response is generated: the keyed dataset holds the same texts under the roles the key gives.
+
+name: chat_olmo_keyed
+task: chat
+generator: {name: llm, model: allenai/Olmo-3-7B-Instruct, revision: 6e5971d9eba42665f5bd5a0fcf047f299ce1dccc, template: {}, temperature: 0.6, top_p: 0.95, top_k: 0, min_p: 0.0, max_new_tokens: 1024, batch_prompts: 4}
+seeds: {}
+twins:                       # twin number -> role
+  test: [1, 2, 3, 4, 5]       # with the published sample: the six candidates of the test
+  innocent: [6]               # trains innocent and check models
+  reference: [7]              # trains reference models

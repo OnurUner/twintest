@@ -1,0 +1,31 @@
+# Qwen-Image-2.1-Turbo (8 steps), text-to-image from COCO captions.
+# Eight samples per prompt, made by the same generator call with eight seeds: the first seed's sample and twins 1-7.
+# The prompt source (scripts/prepare_coco_prompts.py) holds 1,500 published prompts (split A) and 300 unpublished
+# prompts (split B); this dataset uses all of them.
+#
+#   python run.py configs/data/t2i_qwen.yaml        # stages: recipes -> generate (GPU) -> blindcheck
+
+name: t2i_qwen
+task: t2i
+recipes: data/prompts_coco    # the prompt source: one COCO caption per prompt
+published: 1500               # how many of its published prompts this dataset uses (twintest/planning.py)
+
+generator:
+  name: qwen
+  model: Qwen/Qwen-Image-2.1-Turbo
+  revision: d65dbc9a7e8f6b5479e33dee6030eaab2a906509
+  text_and_vae_model: Qwen/Qwen-Image-2.1
+  text_and_vae_revision: 790c92633540aa0cb11d9abf19eb46d861714758
+  steps: 8
+  guidance: 1.0
+  resolution: 512
+  generate_resolution: 1024
+
+seeds:
+  published: 6000000          # first sample of prompt j: seed 6000000 + j
+  twin: 7000000               # twin k of prompt j: seed 7000000 + 100 j + k
+
+twins:                       # twin number -> role
+  test: [1, 2, 3, 4, 5]       # with the published sample: the six candidates of the test
+  innocent: [6]               # trains innocent and check models
+  reference: [7]              # trains reference models

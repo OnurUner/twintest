@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twintest"
+version = "1.0.0"
+description = "TwinTest: an exact test of whether a model was fine-tuned on published generated data"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Onur Can Üner" }, { name = "Ramazan Gokberk Cinbis" }]
+requires-python = ">=3.12"
+# The test itself: scores, the permutation test, planning, keys, configs and the example.
+# (The paper's environment: Python 3.12, numpy 2.5.2, pyyaml 6.0.3, pillow 12.3.0.)
+dependencies = ["numpy>=2.0", "pyyaml>=6.0", "pillow>=10.0"]
+
+[project.optional-dependencies]
+# Data generation, fine-tuning and loss computation, at the versions with which the paper's results were produced
+# (PyTorch built for CUDA 13.0).
+pipeline = [
+  "torch==2.12.1",
+  "diffusers @ git+https://github.com/huggingface/diffusers@fef717ffb01f407d2637584ed936c16db908587a",
+  "transformers==5.17.0",
+  "peft==0.21.1",
+  "accelerate==1.15.0",
+  "safetensors==0.8.0",
+]
+# The model-free blind check of an image dataset (twintest/blindcheck.py)
+checks = ["lpips==0.1.4", "scikit-image==0.26.0", "scipy==1.18.1"]
+# Building the prompt sources and the public training data (scripts/)
+data = ["huggingface_hub==1.33.0", "pyarrow==25.0.1", "requests==2.34.2", "pycocotools==2.0.11"]
+dev = ["ruff==0.16.10"]
+
+[project.urls]
+Repository = "https://github.com/OnurUner/twintest"
+
+[tool.setuptools]
+packages = ["twintest", "twintest.generators", "twintest.suspects", "twintest.text"]
+
+[tool.ruff]
+line-length = 120
+src = ["."]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["twintest"]

@@ -1,0 +1,30 @@
+# FLUX.2 [klein] 9B (4 steps), text-to-image from COCO captions.
+# Eight samples per prompt, made by the same generator call with eight seeds: the first seed's sample and twins 1-7.
+# The prompt source (scripts/prepare_coco_prompts.py) holds 1,500 published prompts (split A) and 300 unpublished
+# prompts (split B); this dataset uses its first 216 published prompts and all unpublished ones.
+#
+#   python run.py configs/data/t2i_klein.yaml        # stages: recipes -> generate (GPU) -> blindcheck
+
+name: t2i_klein
+task: t2i
+recipes: data/prompts_coco    # the prompt source: one COCO caption per prompt
+published: 216                # how many of its published prompts this dataset uses (twintest/planning.py)
+
+generator:
+  name: klein
+  model: black-forest-labs/FLUX.2-klein-9B
+  revision: 92196c8e11f7b6cf2b7493e037d8c5345c559216
+  steps: 4
+  guidance: 1.0
+  resolution: 512
+  max_sequence_length: 512
+  text_layers: [9, 18, 27]
+
+seeds:
+  published: 6000000          # first sample of prompt j: seed 6000000 + j
+  twin: 7000000               # twin k of prompt j: seed 7000000 + 100 j + k
+
+twins:                       # twin number -> role
+  test: [1, 2, 3, 4, 5]       # with the published sample: the six candidates of the test
+  innocent: [6]               # trains innocent and check models
+  reference: [7]              # trains reference models

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "TwinTest"
+type: software
+license: MIT
+repository-code: "https://github.com/OnurUner/twintest"
+authors:
+  - family-names: "Üner"
+    given-names: "Onur Can"
+    affiliation: "Middle East Technical University"
+  - family-names: "Cinbis"
+    given-names: "Ramazan Gokberk"
+    affiliation: "Middle East Technical University"
+preferred-citation:
+  type: unpublished
+  title: "TwinTest: An Exact Test of Fine-Tuning on Published Generated Data"
+  authors:
+    - family-names: "Üner"
+      given-names: "Onur Can"
+    - family-names: "Cinbis"
+      given-names: "Ramazan Gokberk"
+  year: 2026
+  notes: "Submitted to IEEE Signal Processing Letters."
